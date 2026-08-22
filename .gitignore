@@ -1,1 +1,206 @@
+# =========================================================
+# KrishiTrust - Git Ignore
+# =========================================================
+
+# ---------------------------------------------------------
+# 1. Environment variables & secrets
+# ---------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# API keys / credentials
+*.pem
+*.key
+secrets/
+credentials/
+
+
+# ---------------------------------------------------------
+# 2. Python / FastAPI Backend
+# ---------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+backend/venv/
+backend/.venv/
+
+# Python cache / testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Python build files
+build/
+dist/
+*.egg-info/
+
+
+# ---------------------------------------------------------
+# 3. Node.js / React / Vite Frontend
+# ---------------------------------------------------------
 node_modules/
+frontend/node_modules/
+
+# Vite build
+frontend/dist/
+frontend/build/
+
+# npm logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Package manager cache
+.npm/
+.yarn/
+
+
+# ---------------------------------------------------------
+# 4. React / Vite local files
+# ---------------------------------------------------------
+.vite/
+*.local
+
+
+# ---------------------------------------------------------
+# 5. Machine Learning / Model files
+# ---------------------------------------------------------
+
+# Temporary model files
+*.tmp
+*.temp
+
+# Model checkpoints / training outputs
+checkpoints/
+runs/
+wandb/
+
+# Uncomment these ONLY if your trained model files are
+# too large and you don't want them in GitHub:
+# *.pt
+# *.pth
+# *.onnx
+# *.h5
+# *.keras
+
+
+# ---------------------------------------------------------
+# 6. Dataset files
+# ---------------------------------------------------------
+
+# Kaggle / ML datasets
+dataset/
+datasets/
+data/
+backend/dataset/
+backend/datasets/
+backend/data/
+
+# Large image datasets
+*.zip
+*.tar
+*.tar.gz
+
+# Uncomment if your project contains these folders:
+# backend/app/dataset/
+# backend/app/datasets/
+
+
+# ---------------------------------------------------------
+# 7. Database files
+# ---------------------------------------------------------
+
+# Local SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# PostgreSQL local dump files
+*.dump
+*.backup
+
+
+# ---------------------------------------------------------
+# 8. Logs
+# ---------------------------------------------------------
+*.log
+logs/
+
+
+# ---------------------------------------------------------
+# 9. Operating system files
+# ---------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+
+Thumbs.db
+ehthumbs.db
+
+
+# ---------------------------------------------------------
+# 10. IDE / Editor
+# ---------------------------------------------------------
+.vscode/
+.idea/
+
+# VS Code settings
+*.code-workspace
+
+# JetBrains
+*.iml
+
+
+# ---------------------------------------------------------
+# 11. Temporary files
+# ---------------------------------------------------------
+*.swp
+*.swo
+*.bak
+*.tmp
+
+.DS_Store
+
+
+# ---------------------------------------------------------
+# 12. Frontend environment files
+# ---------------------------------------------------------
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+
+# ---------------------------------------------------------
+# 13. Backend environment files
+# ---------------------------------------------------------
+backend/.env
+backend/.env.local
+
+
+# ---------------------------------------------------------
+# 14. OS / Python generated files
+# ---------------------------------------------------------
+.python-version
+.python-version.backup
+
+
+# ---------------------------------------------------------
+# 15. Optional: uploaded user images
+# ---------------------------------------------------------
+
+# If your application stores uploaded images locally,
+# don't upload them to GitHub.
+uploads/
+backend/uploads/
+backend/app/uploads/

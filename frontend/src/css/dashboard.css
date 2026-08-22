@@ -1,0 +1,28 @@
+.dashboard-container {
+  padding: 40px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 250px;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #f4f4f4;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+  color: green;
+}
+
+.card p {
+  font-size: 24px;
+  font-weight: bold;
+}
