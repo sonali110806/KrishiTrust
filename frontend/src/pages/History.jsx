@@ -11,72 +11,162 @@ function History() {
     fetchHistory();
   }, []);
 
-  const fetchHistory = async () => {
+  async function fetchHistory() {
     try {
       const response = await API.get("/history");
 
-      console.log("History API response:", response.data);
+      console.log("HISTORY RESPONSE:", response.data);
 
       setHistory(response.data);
+
     } catch (error) {
       console.error("History error:", error);
-      setError("Failed to load crop history");
+
+      setError(
+        error.response?.data?.detail ||
+        "Failed to load crop history"
+      );
+
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   if (loading) {
-    return <h2>Loading history...</h2>;
+    return (
+      <div className="page-message">
+        Loading history...
+      </div>
+    );
   }
 
   if (error) {
-    return <h2>{error}</h2>;
+    return (
+      <div className="page-message error-message">
+        {error}
+      </div>
+    );
   }
 
   return (
     <div className="history-container">
 
-      <h1>Crop Analysis History</h1>
+      <div className="history-header">
+
+        <span className="history-badge">
+          YOUR RECORDS
+        </span>
+
+        <h1>
+          Crop Analysis History
+        </h1>
+
+        <p>
+          Review your previous crop quality and pricing analyses.
+        </p>
+
+      </div>
 
       {history.length === 0 ? (
-        <p>No crop analysis found.</p>
+
+        <div className="empty-history">
+
+          <div>🌾</div>
+
+          <h2>
+            No crop analysis found
+          </h2>
+
+          <p>
+            Upload your first crop image to see results here.
+          </p>
+
+        </div>
+
       ) : (
-        history.map((item) => (
-          <div className="history-card" key={item.id}>
 
-            <h2>{item.crop}</h2>
+        <div className="history-list">
 
-            <p>
-              <strong>Quality:</strong>{" "}
-              {item.quality || "N/A"}
-            </p>
+          {history.map((item) => (
 
-            <p>
-              <strong>Confidence:</strong>{" "}
-              {item.confidence != null
-                ? `${item.confidence}%`
-                : "N/A"}
-            </p>
+            <div
+              className="history-card"
+              key={item.id}
+            >
 
-            <p>
-              <strong>Market Price:</strong>{" "}
-              {item.market_price != null
-                ? `₹${item.market_price}/kg`
-                : "N/A"}
-            </p>
+              <div className="history-card-top">
 
-            <p>
-              <strong>Suggested Price:</strong>{" "}
-              {item.suggested_price != null
-                ? `₹${item.suggested_price}/kg`
-                : "N/A"}
-            </p>
+                <div>
 
-            <hr />
+                  <span className="history-label">
+                    CROP ANALYSIS
+                  </span>
 
-          </div>
-        ))
+                  <h2>
+                    {item.crop_name || "Unknown Crop"}
+                  </h2>
+
+                </div>
+
+                <div className="history-date">
+                  {item.created_at
+                    ? new Date(item.created_at).toLocaleString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hour12: true,
+                      })
+                    : "Date unavailable"}
+                </div>
+
+              </div>
+
+              <div className="history-details">
+
+                <div>
+                  <span>Quality</span>
+                  <strong>
+                    {item.quality || "N/A"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Confidence</span>
+                  <strong>
+                    {item.confidence != null
+                      ? `${item.confidence}%`
+                      : "N/A"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Market Price</span>
+                  <strong>
+                    {item.market_price != null
+                      ? `₹${item.market_price}/kg`
+                      : "N/A"}
+                  </strong>
+                </div>
+
+                <div>
+                  <span>Suggested Price</span>
+                  <strong>
+                    {item.suggested_price != null
+                      ? `₹${item.suggested_price}/kg`
+                      : "N/A"}
+                  </strong>
+                </div>
+
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
       )}
 
     </div>

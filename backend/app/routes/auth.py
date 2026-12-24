@@ -1,11 +1,17 @@
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
+
+from app.database.models import User
+from app.utils.security import get_current_user
 
 from app.database.db import get_db
 from app.database import schemas
 from app.crud import crud
-from app.utils.security import verify_password
-
+from app.utils.security import (
+    verify_password,
+    create_access_token,
+)
 
 router = APIRouter(
     tags=["Authentication"]
@@ -17,11 +23,7 @@ def signup(
     user: schemas.UserCreate,
     db: Session = Depends(get_db)
 ):
-
-    existing_user = crud.get_user_by_email(
-        db,
-        user.email
-    )
+    existing_user = crud.get_user_by_email(db, user.email)
 
     if existing_user:
         raise HTTPException(
@@ -29,10 +31,7 @@ def signup(
             detail="Email already registered"
         )
 
-    new_user = crud.create_user(
-        db,
-        user
-    )
+    new_user = crud.create_user(db, user)
 
     return {
         "message": "User created successfully",
@@ -46,13 +45,13 @@ def signup(
 
 @router.post("/login")
 def login(
-    user: schemas.UserLogin,
+    form_data: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db)
 ):
-
+    # Swagger OAuth2 sends the email in the username field
     db_user = crud.get_user_by_email(
         db,
-        user.email
+        form_data.username
     )
 
     if not db_user:
@@ -62,7 +61,7 @@ def login(
         )
 
     if not verify_password(
-        user.password,
+        form_data.password,
         db_user.password
     ):
         raise HTTPException(
@@ -70,9 +69,26 @@ def login(
             detail="Invalid email or password"
         )
 
+    access_token = create_access_token(
+        data={"sub": str(db_user.id)}
+    )
+
     return {
-        "message": "Login successful",
-        "user_id": db_user.id,
-        "name": db_user.name,
-        "email": db_user.email
+        "access_token": access_token,
+        "token_type": "bearer",
+        "user": {
+            "id": db_user.id,
+            "name": db_user.name,
+            "email": db_user.email
+        }
+    }
+
+@router.get("/me")
+def get_my_profile(
+    current_user: User = Depends(get_current_user)
+):
+    return {
+        "id": current_user.id,
+        "name": current_user.name,
+        "email": current_user.email
     }

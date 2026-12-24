@@ -1,46 +1,86 @@
+import { Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
 import "../css/navbar.css";
-import { Link } from "react-router-dom";
 
 function Navbar() {
+  const navigate = useNavigate();
+
+  const isLoggedIn = Boolean(
+    localStorage.getItem("access_token")
+  );
+
+  function handleLogout() {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("user");
+
+    navigate("/login");
+    window.location.reload();
+  }
+
   return (
-    <nav className="navbar">
-      <div className="logo">
-        <img src={logo} alt="Krishi Trust" />
-         <span>Krishi Trust</span>
+    <header className="navbar">
+      <div className="navbar-container">
+        <Link to="/" className="navbar-brand">
+          <img
+            src={logo}
+            alt="Krishi Trust logo"
+            className="navbar-logo"
+          />
+
+          <span className="brand-name">
+            Krishi Trust
+          </span>
+        </Link>
+
+        <nav className="navbar-menu">
+          <Link to="/" className="nav-link">
+            Home
+          </Link>
+
+          <Link to="/about" className="nav-link">
+            About
+          </Link>
+
+          {isLoggedIn ? (
+            <>
+              <Link to="/upload" className="nav-link">
+                Upload
+              </Link>
+
+              <Link to="/history" className="nav-link">
+                History
+              </Link>
+
+              <Link to="/dashboard" className="nav-link">
+                Dashboard
+              </Link>
+
+              <Link to="/profile" className="nav-link">
+                Profile
+              </Link>
+
+              <button
+                type="button"
+                className="logout-button"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="nav-link">
+                Login
+              </Link>
+
+              <Link to="/signup" className="signup-button">
+                Sign Up
+              </Link>
+            </>
+          )}
+        </nav>
       </div>
-
-      <ul className="nav-links">
-        <li>
-          <Link to="/">Home</Link>
-        </li>
-
-        <li>
-          <Link to="/upload">Upload</Link>
-        </li>
-
-        <li>
-          <Link to="/history">History</Link>
-        </li>
-
-        <li>
-        <Link to="/dashboard">Dashboard</Link>
-       </li>
-
-       <li>
-         <Link to="/profile">Profile</Link>
-       </li>
-        <li>
-          <Link to="/about">About</Link>
-        </li>
-        <li>
-          <Link to="/login">Login</Link>
-        </li>
-        <li>
-          <Link to="/signup">Signup</Link>
-        </li>
-      </ul>
-    </nav>
+    </header>
   );
 }
 

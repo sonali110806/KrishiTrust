@@ -1,0 +1,263 @@
+/* =========================================
+   KRISHITRUST SIGNUP PAGE
+========================================= */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    135deg,
+    #eef8ed 0%,
+    #f8fbf7 50%,
+    #e8f5e9 100%
+  );
+}
+
+
+/* =========================================
+   SIGNUP CARD
+========================================= */
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+
+  padding: 40px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.auth-card h1 {
+  margin: 0 0 30px;
+
+  text-align: center;
+
+  font-size: 32px;
+  font-weight: 700;
+
+  color: #2e7d32;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.auth-card input {
+  width: 100%;
+
+  padding: 13px 15px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d7ded7;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #333333;
+
+  font-size: 15px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.auth-card input::placeholder {
+  color: #999999;
+}
+
+
+.auth-card input:focus {
+  outline: none;
+
+  border-color: #4caf50;
+
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.12);
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.auth-card button {
+  width: 100%;
+
+  padding: 13px 15px;
+
+  margin-top: 4px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  background: #4caf50;
+
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.auth-card button:hover {
+  background: #388e3c;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 5px 12px rgba(76, 175, 80, 0.25);
+}
+
+
+.auth-card button:active {
+  transform: translateY(0);
+}
+
+
+.auth-card button:disabled {
+  background: #a5c9a7;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================
+   BOTTOM TEXT
+========================================= */
+
+.auth-card > p {
+  margin: 22px 0 0;
+
+  text-align: center;
+
+  color: #666666;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   LINK
+========================================= */
+
+.auth-card a {
+  color: #2e7d32;
+
+  font-weight: 600;
+
+  text-decoration: none;
+}
+
+
+.auth-card a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.error-message {
+  margin: 0 0 18px;
+
+  padding: 11px 13px;
+
+  border-radius: 8px;
+
+  background: #ffebee;
+
+  color: #c62828;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.success-message {
+  margin: 0 0 18px;
+
+  padding: 11px 13px;
+
+  border-radius: 8px;
+
+  background: #e8f5e9;
+
+  color: #2e7d32;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .auth-container {
+    padding: 20px;
+  }
+
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .auth-card h1 {
+    font-size: 28px;
+  }
+
+}

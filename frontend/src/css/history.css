@@ -1,13 +1,153 @@
 .history-container {
-  padding: 40px;
+  min-height: 70vh;
+  padding: 55px 20px;
+  background: #f4fbf1;
+}
+
+.history-header {
   text-align: center;
+  margin-bottom: 35px;
+}
+
+.history-badge {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: #dff2df;
+  color: #237b2d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.history-header h1 {
+  color: #176b25;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.history-header p {
+  color: #667466;
+}
+
+.history-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
 }
 
 .history-card {
-  width: 400px;
-  margin: 20px auto;
-  padding: 20px;
-  border-radius: 10px;
-  background-color: #f7f7f7;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0, 80, 20, 0.08);
+  border: 1px solid #e1eee0;
+}
+
+.history-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5eee3;
+}
+
+.history-label {
+  color: #7a8879;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.history-card h2 {
+  color: #176b25;
+  font-size: 25px;
+  margin: 8px 0 0;
+}
+
+.history-date {
+  color: #7a8879;
+  font-size: 14px;
+}
+
+.history-details {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.history-details div {
+  background: #f5faf3;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.history-details span {
+  display: block;
+  color: #738073;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.history-details strong {
+  color: #222;
+  font-size: 16px;
+}
+
+.empty-history,
+.page-message {
+  text-align: center;
+  padding: 60px 20px;
+  color: #667466;
+}
+
+.empty-history div {
+  font-size: 50px;
+}
+
+.empty-history h2 {
+  color: #176b25;
+}
+
+.error-message {
+  color: #b42318;
+}
+
+@media (max-width: 700px) {
+  .history-header h1 {
+    font-size: 28px;
+  }
+
+  .history-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .history-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page-message {
+  min-height: 70vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #176b25;
+  font-size: 20px;
+}
+
+.error-message {
+  color: #b42318;
 }

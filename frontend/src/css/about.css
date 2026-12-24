@@ -1,0 +1,167 @@
+.about-page {
+  min-height: 100vh;
+  background: #f5fbf3;
+  color: #173b20;
+}
+
+/* Hero section */
+
+.about-hero {
+  background: linear-gradient(135deg, #e8f6e4 0%, #f8fcf6 100%);
+  padding: 90px 8%;
+}
+
+.about-hero-content {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.about-badge,
+.about-label {
+  display: inline-block;
+  color: #2f7d32;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.about-hero h1 {
+  margin: 0;
+  color: #1b5e20;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.about-hero p {
+  max-width: 650px;
+  margin-top: 28px;
+  color: #55705a;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+/* Mission section */
+
+.about-section {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 90px 24px;
+}
+
+.about-section-heading {
+  max-width: 650px;
+  margin-bottom: 45px;
+}
+
+.about-section-heading h2 {
+  margin: 0 0 18px;
+  color: #1b5e20;
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.about-section-heading p {
+  color: #607565;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Feature cards */
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.about-feature-card {
+  background: #ffffff;
+  border: 1px solid #dcebd8;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(30, 80, 35, 0.06);
+}
+
+.about-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  background: #e5f4df;
+  color: #2e7d32;
+  font-weight: 800;
+}
+
+.about-feature-card h3 {
+  margin: 0 0 12px;
+  color: #245b2a;
+  font-size: 22px;
+}
+
+.about-feature-card p {
+  margin: 0;
+  color: #687b6b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Bottom CTA */
+
+.about-cta {
+  padding: 75px 24px;
+  background: #1b5e20;
+  color: white;
+  text-align: center;
+}
+
+.about-cta h2 {
+  margin: 0 auto 15px;
+  max-width: 700px;
+  font-size: 38px;
+  line-height: 1.25;
+}
+
+.about-cta p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #d8ead7;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 60px 24px;
+  }
+
+  .about-hero h1 {
+    font-size: 44px;
+  }
+
+  .about-hero p {
+    font-size: 16px;
+  }
+
+  .about-section {
+    padding: 60px 20px;
+  }
+
+  .about-section-heading h2 {
+    font-size: 32px;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .about-cta h2 {
+    font-size: 30px;
+  }
+}

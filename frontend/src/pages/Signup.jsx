@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+
+import "../css/signup.css";
+
 import API from "../services/api";
 
 function Signup() {
@@ -11,6 +14,10 @@ function Signup() {
     password: "",
   });
 
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
   function handleChange(event) {
     setUser({
       ...user,
@@ -18,69 +25,101 @@ function Signup() {
     });
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    setError("");
+    setSuccess("");
+    setLoading(true);
 
     try {
-      const response = await API.post("/signup", {
+      await API.post("/signup", {
         name: user.name,
         email: user.email,
         password: user.password,
       });
 
-      console.log("Signup response:", response.data);
+      setSuccess(
+        "Account created successfully. Redirecting to login..."
+      );
 
-      alert("Signup successful!");
-
-      // After signup, go to login page
-      navigate("/login");
+      setTimeout(() => {
+        navigate("/login");
+      }, 1000);
 
     } catch (error) {
-      console.error("Signup error:", error);
-
-      alert(
+      const message =
         error.response?.data?.detail ||
-        "Signup failed"
-      );
+        "Signup failed. Please try again.";
+
+      setError(message);
+
+    } finally {
+      setLoading(false);
     }
-  };
+  }
 
   return (
-    <div>
-      <h1>Signup</h1>
+    <div className="auth-container">
+      <div className="auth-card">
+        <h1>Create Account</h1>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          value={user.name}
-          onChange={handleChange}
-          required
-        />
+        {error && (
+          <p className="error-message">
+            {error}
+          </p>
+        )}
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={user.email}
-          onChange={handleChange}
-          required
-        />
+        {success && (
+          <p className="success-message">
+            {success}
+          </p>
+        )}
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={user.password}
-          onChange={handleChange}
-          required
-        />
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="name"
+            placeholder="Enter your name"
+            value={user.name}
+            onChange={handleChange}
+            required
+          />
 
-        <button type="submit">
-          Signup
-        </button>
-      </form>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            value={user.email}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            value={user.password}
+            onChange={handleChange}
+            required
+            minLength={6}
+          />
+
+          <button
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Creating account..." : "Sign Up"}
+          </button>
+        </form>
+
+        <p>
+          Already have an account?{" "}
+          <Link to="/login">
+            Login
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

@@ -1,8 +1,12 @@
+import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 
-DATABASE_URL = "postgresql://localhost/krishitrust"
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql://localhost/krishitrust"
+)
 
 engine = create_engine(DATABASE_URL)
 

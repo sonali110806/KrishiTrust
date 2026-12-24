@@ -1,14 +1,19 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
+import "../css/login.css";
 import API from "../services/api";
 
 function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [user, setUser] = useState({
     email: "",
     password: "",
   });
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   function handleChange(event) {
     setUser({
@@ -17,58 +22,106 @@ function Login() {
     });
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    setError("");
+    setLoading(true);
 
     try {
-      const response = await API.post("/login", {
-        email: user.email,
-        password: user.password,
+     const formData = new URLSearchParams();
+
+formData.append("username", user.email);
+formData.append("password", user.password);
+
+const response = await API.post(
+  "/login",
+  formData,
+  {
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+  }
+);
+
+      const data = response.data;
+
+      localStorage.setItem(
+        "access_token",
+        data.access_token
+      );
+
+      localStorage.setItem(
+        "user",
+        JSON.stringify(data.user)
+      );
+
+      const from = location.state?.from;
+
+      const redirectPath =
+        from?.pathname || "/dashboard";
+
+      navigate(redirectPath, {
+        replace: true,
       });
 
-      console.log("Login response:", response.data);
-
-      alert("Login successful!");
-
-      navigate("/dashboard");
-
     } catch (error) {
-      console.error("Login error:", error);
-
-      alert(
+      const message =
         error.response?.data?.detail ||
-        "Login failed"
-      );
+        "Login failed. Please check your credentials.";
+
+      setError(message);
+
+    } finally {
+      setLoading(false);
     }
-  };
+  }
 
   return (
-    <div>
-      <h1>Login</h1>
+    <div className="auth-container">
+      <div className="auth-card">
+        <h1>Login</h1>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={user.email}
-          onChange={handleChange}
-          required
-        />
+        {error && (
+          <p className="error-message">
+            {error}
+          </p>
+        )}
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={user.password}
-          onChange={handleChange}
-          required
-        />
+        <form onSubmit={handleSubmit}>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            value={user.email}
+            onChange={handleChange}
+            required
+          />
 
-        <button type="submit">
-          Login
-        </button>
-      </form>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            value={user.password}
+            onChange={handleChange}
+            required
+          />
+
+          <button
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
+
+        <p>
+          Don't have an account?{" "}
+          <Link to="/signup">
+            Create an account
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }
